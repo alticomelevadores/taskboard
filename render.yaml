@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: taskboard
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    disk:
+      name: data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: /opt/render/project/src/data/tasks.db
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: PASS_BARBARA
+        value: barbara123
+      - key: PASS_TOMAS
+        value: tomas123
